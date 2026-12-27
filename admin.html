@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#081326"><title>Admin | LYNEX_MODS</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="site-shell admin-shell">
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">L</span><span>LYNEX<span class="yellow">_MODS</span><small>ADMIN PANEL</small></span></a><a class="nav-cta" href="index.html">View Website ↗</a></header>
+<main class="admin-main">
+<div class="admin-heading"><div class="eyebrow">PRIVATE AREA</div><h1>Manage <span class="yellow">Liveries</span></h1><p>Sign in with the Google account authorized by the website owner.</p></div>
+<section class="admin-card" id="loginPanel"><h2>Admin Login</h2><p class="muted">Only the email configured in Firebase Security Rules can add, edit or delete listings.</p><button class="button primary" id="googleLogin">Continue with Google</button><p class="status" id="loginStatus" role="status"></p></section>
+<section id="dashboard" hidden>
+<div class="dashboard-top"><div><h2>Your Livery Collection</h2><p class="muted" id="signedInAs"></p></div><button class="button ghost" id="logout">Sign out</button></div>
+<form class="admin-card editor" id="liveryForm">
+<h2 id="formTitle">Add a Livery</h2><input type="hidden" id="editingId">
+<label>Livery name<input id="title" required maxlength="70" placeholder="e.g. Invictus Livery"></label>
+<label>Description<textarea id="description" maxlength="240" rows="3" placeholder="Short details about this livery"></textarea></label>
+<label>Preview image<input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp"></label><p class="muted tiny">Image formats: JPG, PNG or WebP. Keep images reasonably small.</p>
+<label>Download link<input id="downloadUrl" type="url" required placeholder="https://www.mediafire.com/..."></label>
+<div class="form-actions"><button class="button primary" type="submit" id="saveButton">Publish Livery</button><button class="button ghost" type="button" id="cancelEdit" hidden>Cancel edit</button></div>
+<p class="status" id="formStatus" role="status"></p></form>
+<div class="admin-list"><h2>Published Liveries</h2><div id="adminItems"><p class="muted">Loading…</p></div></div>
+</section>
+</main><footer class="footer"><span>LYNEX_MODS Admin · Keep your Google account secure.</span><a href="index.html">Public website</a></footer>
+</div><script type="module" src="admin.js"></script></body></html>
