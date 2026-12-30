@@ -245,3 +245,99 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .manage-row { flex-wrap: wrap; }
   .manage-actions { width: 100%; }
 }
+/* LINEX LIVERY INTRO LOADER */
+#introLoader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #050b18;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  perspective: 900px;
+}
+
+.loader-title {
+  color: #ffffff;
+  font-size: clamp(32px, 8vw, 65px);
+  font-weight: 900;
+  letter-spacing: 5px;
+  text-shadow: 0 0 25px #facc15;
+}
+
+.loader-title span {
+  color: #facc15;
+}
+
+.moving-bus {
+  width: 280px;
+  height: 125px;
+  position: relative;
+  margin-top: 35px;
+  animation: busDrive 3s ease-in-out infinite;
+}
+
+.bus-body {
+  position: absolute;
+  width: 250px;
+  height: 85px;
+  left: 15px;
+  top: 10px;
+  border-radius: 18px 30px 12px 12px;
+  background: linear-gradient(
+    145deg, #ffffff, #9ba9bb 55%, #53657c
+  );
+  border-bottom: 13px solid #facc15;
+  box-shadow: 12px 15px 25px #0009;
+  transform: rotateY(-12deg);
+}
+
+.bus-windows {
+  position: absolute;
+  top: 9px;
+  left: 12px;
+  width: 195px;
+  height: 34px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #102b4c, #42627f);
+  border: 3px solid #dce6f1;
+}
+
+.bus-front {
+  position: absolute;
+  right: -2px;
+  top: 8px;
+  width: 35px;
+  height: 58px;
+  background: linear-gradient(90deg, #18324e, #7890a8);
+  border-radius: 5px 20px 5px 5px;
+}
+
+.bus-wheel {
+  position: absolute;
+  bottom: -22px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #aab5c2 25%, #111827 30%);
+  border: 4px solid #111827;
+}
+
+.wheel-one { left: 35px; }
+.wheel-two { right: 35px; }
+
+.loader-text {
+  margin-top: 35px;
+  color: #facc15;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+@keyframes busDrive {
+  0% { transform: translateX(-120vw); }
+  45% { transform: translateX(0); }
+  75% { transform: translateX(0); }
+  100% { transform: translateX(120vw); }
+}
