@@ -11,6 +11,31 @@ const form = document.getElementById("feedbackForm");
 const nameInput = document.getElementById("displayName");
 const anonymousInput = document.getElementById("anonymous");
 const ratingInput = document.getElementById("rating");
+const starButtons = document.querySelectorAll("#starRating button");
+const ratingText = document.getElementById("ratingText");
+
+const ratingLabels = {
+  1: "Poor",
+  2: "Needs improvement",
+  3: "Good",
+  4: "Very good",
+  5: "Excellent"
+};
+
+starButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    const selectedRating = Number(button.dataset.rating);
+
+    ratingInput.value = selectedRating;
+    ratingText.textContent = `${selectedRating} Star${selectedRating > 1 ? "s" : ""} — ${ratingLabels[selectedRating]}`;
+
+    starButtons.forEach(star => {
+      const starNumber = Number(star.dataset.rating);
+      star.classList.toggle("active", starNumber <= selectedRating);
+      star.setAttribute("aria-pressed", String(starNumber === selectedRating));
+    });
+  });
+});
 const messageInput = document.getElementById("message");
 const submitButton = document.getElementById("submitFeedback");
 const statusBox = document.getElementById("feedbackStatus");
