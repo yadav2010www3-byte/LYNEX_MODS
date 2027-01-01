@@ -28,7 +28,7 @@ const $ = id => document.getElementById(id);
 const loginPanel = $("loginPanel");
 const dashboard = $("dashboard");
 
-let auth, db, currentUser, items = [];
+let auth, db, currentUser, items = [], feedbackItems = [];
 
 const provider = new GoogleAuthProvider();
 provider.setCustomParameters({ prompt: "select_account" });
@@ -82,7 +82,9 @@ onAuthStateChanged(auth, async user => {
     loginPanel.hidden = true;
     dashboard.hidden = false;
     $("signedInAs").textContent = `Signed in as ${user.email}`;
+
     await loadItems();
+    await loadFeedback();
   } else {
     dashboard.hidden = true;
     loginPanel.hidden = false;
@@ -93,6 +95,8 @@ onAuthStateChanged(auth, async user => {
     }
   }
 });
+
+// LIVERY MANAGEMENT
 
 async function loadItems() {
   try {
@@ -224,5 +228,100 @@ async function removeItem(id) {
     await loadItems();
   } catch (error) {
     alert("Delete failed: " + error.message);
+  }
+}
+
+// FEEDBACK MANAGEMENT
+
+function feedbackDate(timestamp) {
+  if (!timestamp || typeof timestamp.toDate !== "function") {
+    return "Date unavailable";
+  }
+
+  return timestamp.toDate().toLocaleDateString();
+}
+
+async function loadFeedback() {
+  const container = $("feedbackAdminItems");
+
+  try {
+    const result = await getDocs(
+      query(collection(db, "feedback"), orderBy("createdAt", "desc"))
+    );
+
+    feedbackItems = result.docs.map(d => ({
+      id: d.id,
+      ...d.data()
+    }));
+
+    renderFeedback();
+
+  } catch (error) {
+    console.error(error);
+    container.textContent = "Could not load feedback: " + error.message;
+  }
+}
+
+function renderFeedback() {
+  const container = $("feedbackAdminItems");
+
+  if (!feedbackItems.length) {
+    container.innerHTML = '<p class="muted">No feedback submitted yet.</p>';
+    return;
+  }
+
+  container.innerHTML = feedbackItems.map(item => {
+    const name = item.anonymous
+      ? "Anonymous"
+      : (item.displayName || "Visitor");
+
+    const rating = Math.max(0, Math.min(5, Number(item.rating) || 0));
+
+    return `
+      <article class="feedback-admin-row">
+        <div class="feedback-admin-top">
+          <strong>${esc(name)}</strong>
+          <span class="feedback-admin-stars">
+            ${"★".repeat(rating)}${"☆".repeat(5 - rating)}
+          </span>
+        </div>
+
+        <p class="feedback-admin-message">${esc(item.message || "")}</p>
+
+        <div class="feedback-admin-top">
+          <small class="muted">${esc(feedbackDate(item.createdAt))}</small>
+          <button
+            class="feedback-admin-delete"
+            type="button"
+            data-feedback-delete="${esc(item.id)}">
+            Delete
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  container.querySelectorAll("[data-feedback-delete]").forEach(button => {
+    button.addEventListener("click", () => {
+      removeFeedback(button.dataset.feedbackDelete);
+    });
+  });
+}
+
+async function removeFeedback(id) {
+  const item = feedbackItems.find(x => x.id === id);
+  if (!item) return;
+
+  if (!confirm("Are you sure you want to delete this feedback?")) {
+    return;
+  }
+
+  try {
+    await deleteDoc(doc(db, "feedback", id));
+    await loadFeedback();
+    alert("Feedback deleted successfully!");
+  } catch (error) {
+    console.error(error);
+    alert("Feedback delete failed: " + error.message);
   }
 }
