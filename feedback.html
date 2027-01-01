@@ -55,15 +55,19 @@
         <input id="displayName" maxlength="30" placeholder="Enter your name">
         <label class="feedback-check"><input id="anonymous" type="checkbox"> Submit anonymously</label>
 
-        <label for="rating">Rating</label>
-        <select id="rating" required>
-          <option value="">Choose a rating</option>
-          <option value="5">★★★★★ — Excellent</option>
-          <option value="4">★★★★ — Very good</option>
-          <option value="3">★★★ — Good</option>
-          <option value="2">★★ — Needs improvement</option>
-          <option value="1">★ — Poor</option>
-        </select>
+         <label>Rating</label>
+
+<div class="star-rating" id="starRating" role="group" aria-label="Choose rating">
+  <button type="button" data-rating="1" aria-label="1 star">★</button>
+  <button type="button" data-rating="2" aria-label="2 stars">★</button>
+  <button type="button" data-rating="3" aria-label="3 stars">★</button>
+  <button type="button" data-rating="4" aria-label="4 stars">★</button>
+  <button type="button" data-rating="5" aria-label="5 stars">★</button>
+</div>
+
+<input type="hidden" id="rating" value="">
+
+<p id="ratingText" class="feedback-muted">Select your rating</p>
 
         <label for="message">Your feedback</label>
         <textarea id="message" minlength="2" maxlength="500" required placeholder="Write your feedback (up to 500 characters)"></textarea>
