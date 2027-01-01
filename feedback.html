@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050914">
+  <meta name="description" content="Share your feedback and rate LYNEX LIVERIES.">
+  <title>Feedback | LYNEX LIVERIES</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .feedback-page{max-width:900px;margin:0 auto;padding:42px 18px 70px}
+    .feedback-heading{text-align:center;margin:18px 0 30px}
+    .feedback-heading h1{font-size:clamp(2rem,6vw,3rem);margin:0 0 10px}
+    .feedback-heading p,.feedback-muted{color:var(--muted,#91a0b5)}
+    .feedback-panel{background:var(--panel,#0c1628);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px;margin:18px 0}
+    .feedback-form label{display:block;margin:14px 0 7px;font-weight:600}
+    .feedback-form input,.feedback-form textarea,.feedback-form select{width:100%;box-sizing:border-box;background:var(--bg,#050914);color:var(--text,#f5f7fb);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:12px;font:inherit}
+    .feedback-form textarea{min-height:110px;resize:vertical}
+    .feedback-check{display:flex!important;align-items:center;gap:10px;font-weight:400!important}
+    .feedback-check input{width:auto}
+    .feedback-submit{margin-top:16px;border:0;border-radius:10px;padding:12px 20px;background:var(--yellow,#facc15);color:#111827;font-weight:800;cursor:pointer}
+    .feedback-submit:disabled{opacity:.6;cursor:wait}
+    .feedback-stats{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;text-align:center}
+    .feedback-stat{min-width:130px;padding:14px 20px;background:var(--panel2,#101f35);border-radius:14px}
+    .feedback-stat strong{display:block;font-size:1.8rem;color:var(--yellow,#facc15)}
+    .feedback-list{display:grid;gap:12px}
+    .feedback-item{background:var(--panel2,#101f35);border-radius:14px;padding:16px}
+    .feedback-item-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .feedback-stars{color:var(--yellow,#facc15);letter-spacing:2px}
+    .feedback-message{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 4px}
+    .feedback-status{min-height:24px;color:var(--yellow,#facc15);margin-top:10px}
+    .feedback-back{display:inline-block;margin-top:16px;color:var(--yellow,#facc15)}
+  </style>
+</head>
+<body>
+  <div class="feedback-page">
+    <header class="feedback-heading">
+      <p>LYNEX LIVERIES</p>
+      <h1>Share Your <span style="color:var(--yellow,#facc15)">Feedback</span></h1>
+      <p>Your feedback helps improve the website. Submitted feedback will be visible publicly.</p>
+    </header>
+
+    <section class="feedback-panel">
+      <h2>Website Rating</h2>
+      <div class="feedback-stats">
+        <div class="feedback-stat"><strong id="averageRating">—</strong><span>Average rating</span></div>
+        <div class="feedback-stat"><strong id="totalReviews">0</strong><span>Total reviews</span></div>
+      </div>
+    </section>
+
+    <section class="feedback-panel">
+      <h2>Write a Review</h2>
+      <form id="feedbackForm" class="feedback-form">
+        <label for="displayName">Your name</label>
+        <input id="displayName" maxlength="30" placeholder="Enter your name">
+        <label class="feedback-check"><input id="anonymous" type="checkbox"> Submit anonymously</label>
+
+        <label for="rating">Rating</label>
+        <select id="rating" required>
+          <option value="">Choose a rating</option>
+          <option value="5">★★★★★ — Excellent</option>
+          <option value="4">★★★★ — Very good</option>
+          <option value="3">★★★ — Good</option>
+          <option value="2">★★ — Needs improvement</option>
+          <option value="1">★ — Poor</option>
+        </select>
+
+        <label for="message">Your feedback</label>
+        <textarea id="message" minlength="2" maxlength="500" required placeholder="Write your feedback (up to 500 characters)"></textarea>
+
+        <p class="feedback-muted">Your name (if entered) and feedback will be displayed publicly. Do not include phone numbers, email addresses, or other private information.</p>
+        <button class="feedback-submit" id="submitFeedback" type="submit">Submit Feedback</button>
+        <p class="feedback-status" id="feedbackStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="feedback-panel">
+      <h2>Community Feedback</h2>
+      <div id="feedbackList" class="feedback-list"><p class="feedback-muted">Loading feedback…</p></div>
+    </section>
+
+    <a class="feedback-back" href="index.html">← Back to Home</a>
+  </div>
+  <script type="module" src="feedback.js"></script>
+</body>
+</html>
