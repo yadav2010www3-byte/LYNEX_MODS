@@ -122,8 +122,16 @@ form.addEventListener("submit", async event => {
       createdAt: serverTimestamp()
     });
     form.reset();
-    nameInput.disabled = false;
-    statusBox.textContent = "Thank you! Your feedback is now public.";
+nameInput.disabled = false;
+
+starButtons.forEach(star => {
+  star.classList.remove("active");
+  star.setAttribute("aria-pressed", "false");
+});
+
+ratingText.textContent = "Select your rating";
+
+statusBox.textContent = "Thank you! Your feedback is now public.";
     await loadFeedback();
   } catch (error) {
     console.error(error);
