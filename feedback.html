@@ -30,6 +30,29 @@
     .feedback-message{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 4px}
     .feedback-status{min-height:24px;color:var(--yellow,#facc15);margin-top:10px}
     .feedback-back{display:inline-block;margin-top:16px;color:var(--yellow,#facc15)}
+    .star-rating {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.star-rating button {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  font-size: 38px;
+  cursor: pointer;
+  padding: 0;
+  transition: color .2s, transform .2s;
+}
+
+.star-rating button.active {
+  color: #facc15;
+}
+
+.star-rating button:hover {
+  transform: scale(1.15);
+}
   </style>
 </head>
 <body>
